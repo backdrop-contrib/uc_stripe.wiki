@@ -6,5 +6,6 @@ disabled on admin/store/settings/payment/method/credit - `uc_credit` never sees
 the credit card number, so cannot properly validate it (and we don't want it to
 ever know the credit card number.)
 
-2. `uc_stripe` creates it's own payment pane. Ensure the correct ordering by visiting
+2. `uc_stripe` creates it's own payment pane. The card fields such as card number, expiration date, and cvc code have all been
+ hidden, and is handled entirely by Stripe's *Element* implementation, which means no credit card information gets processed at all by Backdrop. The last4 and expiration date are sent back to Backdrop by Stripe's API. Ensure the correct payment pane ordering by visiting
 *Store > Configuration > Checkout* (**admin/store/settings/checkout**).
